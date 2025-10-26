@@ -45,7 +45,6 @@ export default function PrivateRoutes({ children }: PrivateRouteProps) {
 
     // se ainda não leu o sessionStorage completamente, espera
     if (token === null && sessionStorage.getItem("access_token")) {
-      console.log("aguardando sincronização de token...");
       return;
     }
 
@@ -56,7 +55,6 @@ export default function PrivateRoutes({ children }: PrivateRouteProps) {
     if (publicRoutes.includes(currentRoute)) {
       // se já estiver logado, manda pra dashboard
       if (token) {
-        console.log("Usuário autenticado tentando acessar rota pública → redirecionando");
         push("/dashboard");
       }
       return;
@@ -71,7 +69,6 @@ export default function PrivateRoutes({ children }: PrivateRouteProps) {
     // se tem usuário e role, valida permissão
     if (user?.role) {
       const allowedRoutes = APP_ROUTES[user.role];
-      console.log(allowedRoutes, 'teste', currentRoute)
       if (allowedRoutes && !allowedRoutes.includes(currentRoute)) {
         toast.warning("Você não tem permissão para acessar essa página.", {
           toastId: "not_permission_warn",
@@ -82,9 +79,6 @@ export default function PrivateRoutes({ children }: PrivateRouteProps) {
   }, [loading, token, user, pathname, push]);
 
   useEffect(() => {
-    console.log("token:", token);
-    console.log("user:", user);
-    console.log("loading:", loading);
   }, [token, user, loading]);
 
   if (loading) return null; // pode exibir spinner se quiser

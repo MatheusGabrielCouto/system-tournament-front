@@ -96,8 +96,6 @@ export async function startTournament(tournament: IDetailsTurnament): Promise<Re
   let data: unknown = null
   let error: AxiosError | null = null
 
-  console.log(tournament.status)
-
   if(tournament.status === TournamentStatus.DRAFT) {
     try {
       const response = await api.put(`/tournaments/${tournament.id}`)
