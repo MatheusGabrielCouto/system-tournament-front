@@ -36,13 +36,15 @@ export default function Dashboard() {
 
   const fetchTournaments = async () => {
     const { data } = await getTournaments()
-    const newData = data as MyTournaments
-    const filteredTournaments = newData.enrolledTournaments.filter(tournament => tournament.status !== TournamentStatus.FINISHED)
-    const filterTournamentsFinished = newData.enrolledTournaments.filter(tournament => tournament.status === TournamentStatus.FINISHED)
+
     if(data) {
+      const newData = data as MyTournaments
+      const filteredTournaments = newData.enrolledTournaments.filter(tournament => tournament.status !== TournamentStatus.FINISHED)
+      const filterTournamentsFinished = newData.enrolledTournaments.filter(tournament => tournament.status === TournamentStatus.FINISHED)
+      const filterNotEnrolledTournaments = newData.notEnrolledTournaments.filter(tournament => tournament.status !== TournamentStatus.FINISHED)
       setTournaments({
         enrolledTournaments: filteredTournaments,
-        notEnrolledTournaments: newData.notEnrolledTournaments
+        notEnrolledTournaments: filterNotEnrolledTournaments
       } as MyTournaments)
       setTournamentsFinished(filterTournamentsFinished)
     }
