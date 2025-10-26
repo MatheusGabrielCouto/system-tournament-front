@@ -39,9 +39,9 @@ export default function Dashboard() {
 
     if(data) {
       const newData = data as MyTournaments
-      const filteredTournaments = newData.enrolledTournaments.filter(tournament => tournament.status !== TournamentStatus.FINISHED)
-      const filterTournamentsFinished = newData.enrolledTournaments.filter(tournament => tournament.status === TournamentStatus.FINISHED)
-      const filterNotEnrolledTournaments = newData.notEnrolledTournaments.filter(tournament => tournament.status !== TournamentStatus.FINISHED)
+      const filteredTournaments = newData?.enrolledTournaments &&  newData?.enrolledTournaments.filter(tournament => tournament.status !== TournamentStatus.FINISHED)
+      const filterTournamentsFinished = newData?.enrolledTournaments && newData?.enrolledTournaments.filter(tournament => tournament.status === TournamentStatus.FINISHED)
+      const filterNotEnrolledTournaments = newData?.notEnrolledTournaments && newData?.notEnrolledTournaments.filter(tournament => tournament.status !== TournamentStatus.FINISHED)
       setTournaments({
         enrolledTournaments: filteredTournaments,
         notEnrolledTournaments: filterNotEnrolledTournaments
